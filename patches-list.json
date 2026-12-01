@@ -127,6 +127,68 @@
       ]
     },
     {
+      "name": "Clean home screen",
+      "description": "Hides the promotional cards from the FantaLab Asta dashboard: the Magic Auction card with its FREE ACCESS badge and x/10 counter, the Live Auctions strip and the news cards row. The Data Center and Serie A tiles, the bottom navigation and the auction screens themselves are not modified.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.fantalab.app",
+          "name": "FantaLab Manager",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0B6E4F",
+          "signatures": [
+            "62839b49d5c56f48a6f086f42fa31920922dc66e9f084ea6028c55327ddfd81b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.6",
+              "versionCodes": {
+                "ARM64_V8A": 457,
+                "ARMEABI_V7A": 457,
+                "X86_64": 457,
+                "X86": 457
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": "Version installed on the test device (versionCode 457)."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideMagicAuctionCard",
+          "title": "Hide Magic Auction card",
+          "description": "Hide the Magic Auction card with its FREE ACCESS badge and x/10 participant counter.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideLiveAuctionsCard",
+          "title": "Hide Live Auctions strip",
+          "description": "Hide the \"Live Auctions\" section, with its count and auction cards, from the Asta dashboard.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideNewsCards",
+          "title": "Hide news cards",
+          "description": "Hide the news cards row on the Asta and Stagione tabs, including its \"All News\" header. The full news page is not modified.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Disable CodePush (use embedded bundle)",
       "description": "Makes the app run the JS bundle shipped in the APK instead of the CodePush bundle downloaded into app data, and disables the CodePush deployment key so no OTA bundle is fetched. Required for the premium patch to take effect.",
       "default": true,

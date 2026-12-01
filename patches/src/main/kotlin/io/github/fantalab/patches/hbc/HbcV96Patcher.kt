@@ -46,6 +46,9 @@ internal object HbcV96Patcher {
         val blockDynamicPopups: Boolean = false,
         val hideManagerButton: Boolean = false,
         val disableAnalytics: Boolean = false,
+        val hideMagicAuctionCard: Boolean = false,
+        val hideLiveAuctionsCard: Boolean = false,
+        val hideNewsCards: Boolean = false,
     )
 
     private data class Function(
@@ -274,7 +277,8 @@ internal object HbcV96Patcher {
 
         check(options.unlockPremium || options.blockUpsellPopups ||
             options.blockLivePromos || options.blockDynamicPopups || options.hideManagerButton ||
-            options.disableAnalytics) {
+            options.disableAnalytics || options.hideMagicAuctionCard ||
+            options.hideLiveAuctionsCard || options.hideNewsCards) {
             "No HBC transformation was selected"
         }
 
@@ -361,6 +365,28 @@ internal object HbcV96Patcher {
             // FLMNavBarFlmItem is the floating Manager entry in the bottom bar. Returning null
             // removes the button and leaves the four tabs.
             returnNull(findUnique("FLMNavBarFlmItem"))
+        }
+
+        if (options.hideMagicAuctionCard) {
+            // MagicAstaHomeButton is the Magic Auction tile: it renders the magicAsta variant of
+            // FLMHomeButton with the FREE ACCESS badge/countdown and the x/10 lobby counter. It
+            // is used only by AstaActionButtons and StagioneActionButtons; the Magic Auction
+            // screens and the auction itself do not render it.
+            returnNull(findUnique("MagicAstaHomeButton"))
+        }
+
+        if (options.hideLiveAuctionsCard) {
+            // AsteInCorsoCarousel is the "Live Auctions" section of the Asta dashboard: title,
+            // live count and the horizontal strip of live auction cards. Only FLMAstaTabPage
+            // renders it, so nulling it removes the bar without touching the auctions.
+            returnNull(findUnique("AsteInCorsoCarousel"))
+        }
+
+        if (options.hideNewsCards) {
+            // HomeNewsPreview is the news section: "All News" header, unread count and the row
+            // of card headlines. FLMNewsSection wraps it for the Asta and Stagione tab pages;
+            // the full news page uses its own DisplayNewsList and is left alone.
+            returnNull(findUnique("HomeNewsPreview"))
         }
 
         if (options.disableAnalytics) {

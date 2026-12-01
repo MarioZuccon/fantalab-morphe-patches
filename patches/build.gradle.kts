@@ -15,7 +15,7 @@ group = "io.github.fantalab"
 patches {
     about {
         name = "FantaLab Morphe patches"
-        description = "Client-side premium unlock, analytics opt-out, CodePush disable, promotional popup blocking and install-alongside rename for FantaLab Manager."
+        description = "Client-side premium unlock, analytics opt-out, CodePush disable, promotional popup blocking, home cleanup and install-alongside rename for FantaLab Manager."
         source = "git@github.com:MarioZuccon/fantalab-morphe-patches.git"
         author = "MarioZuccon"
         contact = "na"

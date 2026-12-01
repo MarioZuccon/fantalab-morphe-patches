@@ -8,6 +8,7 @@ package io.github.fantalab.patches
 
 import io.github.fantalab.patches.analytics.disableAnalyticsPatch
 import io.github.fantalab.patches.codepush.disableCodePushPatch
+import io.github.fantalab.patches.home.cleanHomePatch
 import io.github.fantalab.patches.nav.hideManagerButtonPatch
 import io.github.fantalab.patches.popups.blockPromoPopupsPatch
 import io.github.fantalab.patches.premium.unlockPremiumPatch
@@ -31,6 +32,7 @@ class PatchMetadataTest {
         changePackageNamePatch,
         hideManagerButtonPatch,
         disableAnalyticsPatch,
+        cleanHomePatch,
     )
 
     @Test
@@ -72,6 +74,15 @@ class PatchMetadataTest {
     fun `the analytics patch is opt-in`() {
         assertEquals("Disable analytics", disableAnalyticsPatch.name)
         assertEquals(false, disableAnalyticsPatch.default)
+    }
+
+    @Test
+    fun `the home cleanup patch is opt-in and hides every card by default`() {
+        assertEquals("Clean home screen", cleanHomePatch.name)
+        assertEquals(false, cleanHomePatch.default)
+        assertEquals(true, cleanHomePatch.options["hideMagicAuctionCard"].value)
+        assertEquals(true, cleanHomePatch.options["hideLiveAuctionsCard"].value)
+        assertEquals(true, cleanHomePatch.options["hideNewsCards"].value)
     }
 
     @Test

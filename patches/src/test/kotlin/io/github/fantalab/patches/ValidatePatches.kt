@@ -13,6 +13,7 @@ import io.github.fantalab.patches.analytics.disableAnalyticsPatch
 import io.github.fantalab.patches.codepush.CodePushDeploymentKeyFingerprint
 import io.github.fantalab.patches.codepush.FantalabJsBundleFileFingerprint
 import io.github.fantalab.patches.codepush.disableCodePushPatch
+import io.github.fantalab.patches.home.cleanHomePatch
 import io.github.fantalab.patches.nav.hideManagerButtonPatch
 import io.github.fantalab.patches.popups.blockPromoPopupsPatch
 import io.github.fantalab.patches.premium.unlockPremiumPatch
@@ -57,6 +58,7 @@ fun main(arguments: Array<String>) {
         add(disableCodePushPatch)
         add(hideManagerButtonPatch)
         add(disableAnalyticsPatch)
+        add(cleanHomePatch)
         if (renamePatch != null) add(renamePatch)
     }
 

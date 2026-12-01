@@ -20,6 +20,7 @@ private val PACKAGE_VERSIONS = mapOf(
 private val EXPECTED_PATCHES = setOf(
     "Block promotional popups",
     "Change package name",
+    "Clean home screen",
     "Disable analytics",
     "Disable CodePush (use embedded bundle)",
     "Hide Manager button",
