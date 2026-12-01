@@ -8,6 +8,8 @@ package io.github.fantalab.patches
 
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
+import io.github.fantalab.patches.analytics.FacebookAppEventsLoggerFingerprint
+import io.github.fantalab.patches.analytics.disableAnalyticsPatch
 import io.github.fantalab.patches.codepush.CodePushDeploymentKeyFingerprint
 import io.github.fantalab.patches.codepush.FantalabJsBundleFileFingerprint
 import io.github.fantalab.patches.codepush.disableCodePushPatch
@@ -40,6 +42,7 @@ fun main(arguments: Array<String>) {
     val fingerprints = listOf(
         FantalabJsBundleFileFingerprint,
         CodePushDeploymentKeyFingerprint,
+        FacebookAppEventsLoggerFingerprint,
     )
 
     val renamePatch = newPackageName?.let { name ->
@@ -53,6 +56,7 @@ fun main(arguments: Array<String>) {
         add(blockPromoPopupsPatch)
         add(disableCodePushPatch)
         add(hideManagerButtonPatch)
+        add(disableAnalyticsPatch)
         if (renamePatch != null) add(renamePatch)
     }
 
@@ -85,6 +89,7 @@ fun main(arguments: Array<String>) {
         listOf(
             "getJSBundleFile" to FantalabJsBundleFileFingerprint,
             "CodePush deployment key" to CodePushDeploymentKeyFingerprint,
+            "Facebook App Events logger" to FacebookAppEventsLoggerFingerprint,
         ).forEach { (label, fingerprint) ->
             val method = fingerprint.method
             println("  [$label] ${method.definingClass}->${method.name}")

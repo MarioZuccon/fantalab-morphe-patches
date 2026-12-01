@@ -45,6 +45,7 @@ internal object HbcV96Patcher {
         val blockLivePromos: Boolean = false,
         val blockDynamicPopups: Boolean = false,
         val hideManagerButton: Boolean = false,
+        val disableAnalytics: Boolean = false,
     )
 
     private data class Function(
@@ -200,6 +201,18 @@ internal object HbcV96Patcher {
             return matches.single()
         }
 
+        /** Hermes deduplicates identical bodies; rewriting a shared one would change its sharers. */
+        fun findSoleBody(name: String): Function {
+            val function = findUnique(name)
+            val sharers = functions.count {
+                it.offset == function.offset && it.size == function.size
+            }
+            check(sharers == 1) {
+                "${function.name} shares its bytecode with ${sharers - 1} other functions"
+            }
+            return function
+        }
+
         fun stringId(value: String): Int {
             val id = strings.indexOf(value)
             check(id >= 0) { "String \"$value\" was not found in the Hermes string table" }
@@ -260,7 +273,8 @@ internal object HbcV96Patcher {
         }
 
         check(options.unlockPremium || options.blockUpsellPopups ||
-            options.blockLivePromos || options.blockDynamicPopups || options.hideManagerButton) {
+            options.blockLivePromos || options.blockDynamicPopups || options.hideManagerButton ||
+            options.disableAnalytics) {
             "No HBC transformation was selected"
         }
 
@@ -347,6 +361,14 @@ internal object HbcV96Patcher {
             // FLMNavBarFlmItem is the floating Manager entry in the bottom bar. Returning null
             // removes the button and leaves the four tabs.
             returnNull(findUnique("FLMNavBarFlmItem"))
+        }
+
+        if (options.disableAnalytics) {
+            // enqueueEvent is the only writer to the app's usage-event queue. trackEvent and the
+            // FLM/ML wrappers funnel into it, and flushEvents posts the queue to the app's
+            // collector, so returning undefined leaves the queue empty and nothing is sent.
+            // The function is shared with no other code (Hermes deduplicates identical bodies).
+            returnNull(findSoleBody("enqueueEvent"))
         }
 
         // The app's OTA module shows a blocking "Aggiornamento richiesto" dialog when

@@ -161,6 +161,40 @@
       "options": []
     },
     {
+      "name": "Disable analytics",
+      "description": "Stops the app's usage analytics. The JS event queue that reports events to FantaLab's collector is disabled, and the Facebook App Events logger is neutralised, including its automatic launch and session events. Login, push messaging, Remote Config and crash reporting keep working.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.fantalab.app",
+          "name": "FantaLab Manager",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#0B6E4F",
+          "signatures": [
+            "62839b49d5c56f48a6f086f42fa31920922dc66e9f084ea6028c55327ddfd81b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.11.6",
+              "versionCodes": {
+                "ARM64_V8A": 457,
+                "ARMEABI_V7A": 457,
+                "X86_64": 457,
+                "X86": 457
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": "Version installed on the test device (versionCode 457)."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Manager button",
       "description": "Removes the floating FLM button from the bottom-right corner of the FantaLab main screens.",
       "default": false,

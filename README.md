@@ -25,6 +25,7 @@ publishes patch code only, never the app.
 | **Block promotional popups** | Removes the Manager-mode advertising: the "TRY THE MANAGER MODE" dialog and banner, the premium upsell modal, the "GO TO THE LIVE" widget and the Manager-mode live takeover. `blockUpsellPopups` and `blockLivePromos` default to on; `blockDynamicPopups` is opt-in. |
 | **Change package name** | Installs the patched build under its own package (default `com.fantalab.app.morphe`), so the original can stay. Config splits are renamed with `renameSplitApk`. |
 | **Hide Manager button** | Removes the floating FLM button from the bottom-right corner of the main screens, leaving the four navigation tabs. |
+| **Disable analytics** | Stops usage analytics: disables the app's JS event queue that reports events to FantaLab's collector and the Facebook App Events logger, including its automatic launch and session events. Login, push messaging, Remote Config and crash reporting are untouched. |
 
 FantaLab starts by fetching a JS bundle from CodePush and runs that copy, not the one in the
 APK. Without **Disable CodePush** the premium patch edits an asset the app never loads.

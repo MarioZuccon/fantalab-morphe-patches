@@ -6,6 +6,7 @@
 
 package io.github.fantalab.patches
 
+import io.github.fantalab.patches.analytics.disableAnalyticsPatch
 import io.github.fantalab.patches.codepush.disableCodePushPatch
 import io.github.fantalab.patches.nav.hideManagerButtonPatch
 import io.github.fantalab.patches.popups.blockPromoPopupsPatch
@@ -29,6 +30,7 @@ class PatchMetadataTest {
         disableCodePushPatch,
         changePackageNamePatch,
         hideManagerButtonPatch,
+        disableAnalyticsPatch,
     )
 
     @Test
@@ -64,6 +66,12 @@ class PatchMetadataTest {
         assertEquals(true, blockPromoPopupsPatch.options["blockUpsellPopups"].value)
         assertEquals(true, blockPromoPopupsPatch.options["blockLivePromos"].value)
         assertEquals(false, blockPromoPopupsPatch.options["blockDynamicPopups"].value)
+    }
+
+    @Test
+    fun `the analytics patch is opt-in`() {
+        assertEquals("Disable analytics", disableAnalyticsPatch.name)
+        assertEquals(false, disableAnalyticsPatch.default)
     }
 
     @Test
